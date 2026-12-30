@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f1e8;
+  --field: #faf8f2;
+  --ink: #172c25;
+  --muted: #4b6056;
+  --rule: #b0b9ab;
+  --edge: #78887a;
+  --panel: #17362a;
+  --panel-ink: #faf5e6;
+  --panel-muted: #ccdbca;
+  --panel-rule: #5a7666;
+  --capital: #a9c8a5;
+  --interest: #f4bd93;
+  --error: #a02731;
+  --focus: #126443;
+  --font: "Avenir Next", Avenir, system-ui, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+}

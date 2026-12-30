@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Calculadora de créditos</title>
+  <meta name="description" content="Calcula tu cuota mensual, cuánto pagarías en intereses y cómo baja el saldo de tu crédito.">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./calculadora.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Calculadora<br>de créditos.</h1>
+      <p>Simula tu cuota mensual y descubre cuánto pagarías en intereses.</p>
+    </header>
+
+    <div class="workbench">
+      <form id="loan-form" class="parameters" aria-labelledby="parameters-title">
+        <h2 id="parameters-title">Datos del crédito</h2>
+        <div class="field">
+          <label for="amount">Monto del crédito</label>
+          <div class="input-shell prefix">
+            <span aria-hidden="true">Q</span>
+            <input id="amount" type="number" inputmode="decimal" min="0.01" max="999999999.99" step="0.01" value="50000" required>
+          </div>
+          <small id="amount-error" class="field-error" hidden>Ingresa un monto entre Q0.01 y Q999,999,999.99, con hasta dos decimales.</small>
+        </div>
+        <div class="field-pair">
+          <div class="field">
+            <label for="rate">Tasa anual</label>
+            <div class="input-shell suffix">
+              <input id="rate" aria-describedby="rate-help" type="number" inputmode="decimal" min="0" max="999" step="0.01" value="14" required>
+              <span aria-hidden="true">%</span>
+            </div>
+            <small id="rate-error" class="field-error" hidden>Ingresa una tasa de 0 % a 999 %, con hasta dos decimales.</small>
+          </div>
+          <div class="field">
+            <label for="months">Plazo en meses</label>
+            <div class="input-shell">
+              <input id="months" type="number" inputmode="numeric" min="1" max="600" step="1" value="36" required>
+            </div>
+            <small id="months-error" class="field-error" hidden>Ingresa un número entero entre 1 y 600.</small>
+          </div>
+        </div>
+        <p class="hint" id="rate-help">Usa la tasa nominal anual del crédito.</p>
+        <fieldset aria-describedby="method-help">
+          <legend>Tipo de cuota</legend>
+          <div class="options">
+            <label><input type="radio" name="method" value="fixed" checked><span>Cuota fija</span></label>
+            <label><input type="radio" name="method" value="variable"><span>Cuota variable</span></label>
+          </div>
+          <p class="hint" id="method-help">Pagas la misma cuota cada mes. El interés se calcula sobre el saldo pendiente.</p>
+        </fieldset>
+        <noscript><p>Activa JavaScript para calcular las cuotas y mostrar la tabla de pagos.</p></noscript>
+      </form>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Resultado de la simulación</h2>
+        <div id="result-content" hidden>
+          <div class="payment">
+            <p id="payment-label">Cuota mensual</p>
+            <p id="payment-value" class="payment-value"></p>
+            <p id="last-payment" class="last-payment" hidden></p>
+          </div>
+          <dl class="totals">
+            <div><dt>Intereses totales</dt><dd id="total-interest"></dd></div>
+            <div><dt>Total a pagar</dt><dd id="total-payment"></dd></div>
+          </dl>
+          <div class="breakdown">
+            <div class="composition" aria-hidden="true"><span id="interest-segment"></span></div>
+            <div class="breakdown-labels">
+              <span>Capital <strong id="principal-share"></strong></span>
+              <span>Intereses <strong id="interest-share"></strong></span>
+            </div>
+          </div>
+        </div>
+        <p id="result-empty">Completa los datos del crédito para ver la estimación.</p>
+        <p id="announcement" class="screen-reader" role="status"></p>
+      </section>
+    </div>
+
+    <details id="schedule" class="schedule" hidden>
+      <summary>Ver tabla de pagos</summary>
+      <p>Consulta cuánto pagas de capital e interés y cuánto queda pendiente cada mes.</p>
+      <div class="table-scroll" role="region" aria-label="Tabla de pagos mensuales" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Mes</th><th scope="col">Cuota</th><th scope="col">Capital</th><th scope="col">Interés</th><th scope="col">Saldo</th></tr></thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <footer>Estimación en quetzales con tasa mensual igual a la tasa nominal anual dividida entre 12. Excluye seguros, comisiones y otros cargos. Los importes se muestran redondeados a centavos.</footer>
+  </main>
+</body>
+</html>
