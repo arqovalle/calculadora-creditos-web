@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#f3efe6">
   <title>Calculadora de créditos</title>
   <meta name="description" content="Calcula tu cuota mensual, cuánto pagarías en intereses y cómo baja el saldo de tu crédito.">
+  <link rel="icon" href="./ro-monogram-light.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./calculadora.js"></script>
 </head>
 <body>
   <main class="page">
     <header class="intro">
-      <h1>Calculadora<br>de créditos.</h1>
-      <p>Simula tu cuota mensual y descubre cuánto pagarías en intereses.</p>
+      <div class="intro-copy">
+        <h1>Calculadora de créditos</h1>
+        <p>Simula tu crédito en quetzales.</p>
+      </div>
+      <img class="brand-mark" src="./ro-monogram-light.svg" alt="" width="24" height="24">
     </header>
 
     <div class="workbench">
@@ -51,7 +55,7 @@
             <label><input type="radio" name="method" value="fixed" checked><span>Cuota fija</span></label>
             <label><input type="radio" name="method" value="variable"><span>Cuota variable</span></label>
           </div>
-          <p class="hint" id="method-help">Pagas la misma cuota cada mes. El interés se calcula sobre el saldo pendiente.</p>
+          <p class="hint" id="method-help">Pagas la misma cuota cada mes. El interés depende del saldo.</p>
         </fieldset>
         <noscript><p>Activa JavaScript para calcular las cuotas y mostrar la tabla de pagos.</p></noscript>
       </form>
@@ -83,11 +87,19 @@
 
     <details id="schedule" class="schedule" hidden>
       <summary>Ver tabla de pagos</summary>
-      <p>Consulta cuánto pagas de capital e interés y cuánto queda pendiente cada mes.</p>
+      <p>Revisa el capital, los intereses y el saldo pendiente de cada mes.</p>
       <div class="table-scroll" role="region" aria-label="Tabla de pagos mensuales" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Mes</th><th scope="col">Cuota</th><th scope="col">Capital</th><th scope="col">Interés</th><th scope="col">Saldo</th></tr></thead>
-          <tbody id="schedule-body"></tbody>
+        <table role="table" aria-label="Pagos mensuales">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Mes</th>
+              <th scope="col" role="columnheader">Cuota</th>
+              <th scope="col" role="columnheader">Capital</th>
+              <th scope="col" role="columnheader">Interés</th>
+              <th scope="col" role="columnheader">Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body" role="rowgroup"></tbody>
         </table>
       </div>
     </details>

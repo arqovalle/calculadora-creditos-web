@@ -2,8 +2,6 @@
 
 Simula un crédito en quetzales y comprueba cuánto pagarías al mes, cuánto se iría a intereses y cómo bajaría tu saldo. La interfaz se adapta a teléfonos y computadoras, y los cálculos se ejecutan en el navegador.
 
-**GitHub Pages** · [Abrir la calculadora](https://arqovalle.github.io/calculadora-creditos-web/).
-
 ## Cómo usarla
 
 1. Ingresa el **monto en quetzales**, la **tasa nominal anual en porcentaje** y el **plazo en meses**.
@@ -28,7 +26,7 @@ Con **Q50,000**, una tasa nominal anual de **14 %** y **36 meses** de plazo, la 
 
 ## Ejecutarla localmente
 
-Descarga el repositorio y abre `index.html` en un navegador. Mantén juntos los cuatro archivos de la app. El proyecto usa HTML, CSS y JavaScript y funciona sin instalar dependencias ni iniciar sesión.
+Descarga el repositorio y abre `index.html` en un navegador. Mantén juntos todos los archivos. El proyecto usa HTML, CSS y JavaScript y funciona sin instalar dependencias ni iniciar sesión.
 
 | Archivo | Función |
 | --- | --- |
@@ -36,3 +34,6 @@ Descarga el repositorio y abre `index.html` en un navegador. Mantén juntos los 
 | `calculadora.js` | Validación, cálculo de cuotas y actualización de resultados |
 | `styles.css` | Diseño adaptable de la interfaz |
 | `tokens.css` | Colores y tipografía |
+| Archivos SVG, WOFF2 y OFL | Monograma, fuentes locales y sus licencias |
+
+La identidad visual y el monograma provienen del sistema visual de RO. Las fuentes Plus Jakarta Sans y JetBrains Mono se incluyen para que la calculadora funcione sin conexión.

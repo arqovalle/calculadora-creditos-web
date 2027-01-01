@@ -1,19 +1,46 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --paper: #f4f1e8;
-  --field: #faf8f2;
-  --ink: #172c25;
-  --muted: #4b6056;
-  --rule: #b0b9ab;
-  --edge: #78887a;
-  --panel: #17362a;
-  --panel-ink: #faf5e6;
-  --panel-muted: #ccdbca;
-  --panel-rule: #5a7666;
-  --capital: #a9c8a5;
-  --interest: #f4bd93;
-  --error: #a02731;
-  --focus: #126443;
-  --font: "Avenir Next", Avenir, system-ui, sans-serif;
-  --display: Georgia, "Times New Roman", serif;
+  /* Paleta oficial de RO, adaptada a una interfaz clara. */
+  --ro-carbon: #18191b;
+  --ro-bone: #f3efe6;
+  --ro-paper: #fcfbf8;
+  --ro-bone-border: #dfd7c8;
+  --ro-terracotta: #c84b28;
+  --ro-terracotta-dark: #a63b1d;
+  --ro-sand: #d9cbb8;
+  --ro-steel: #6e7378;
+
+  --paper: var(--ro-bone);
+  --field: var(--ro-paper);
+  --input: #fff;
+  --ink: var(--ro-carbon);
+  --muted: #555b61;
+  --rule: var(--ro-bone-border);
+  --edge: var(--ro-steel);
+  --panel: var(--ro-carbon);
+  --panel-ink: var(--ro-bone);
+  --panel-muted: var(--ro-sand);
+  --panel-rule: #54575c;
+  --capital: var(--ro-bone);
+  --interest: var(--ro-terracotta);
+  --error: var(--ro-terracotta-dark);
+  --focus: var(--ro-terracotta-dark);
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }

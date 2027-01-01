@@ -35,6 +35,9 @@ function calculateLoan(amount, annualRate, months, method) {
 function mountCalculator() {
   const byId = (id) => document.getElementById(id);
   const form = byId("loan-form");
+  const schedule = byId("schedule");
+  const scheduleBody = byId("schedule-body");
+  const columnLabels = Array.from(schedule.querySelectorAll("thead th"), (header) => header.textContent);
   const fields = ["amount", "rate", "months"].map(byId);
   const currency = new Intl.NumberFormat("es-GT", { style: "currency", currency: "GTQ" });
   const percent = new Intl.NumberFormat("es-GT", { style: "percent", maximumFractionDigits: 1 });
@@ -44,22 +47,31 @@ function mountCalculator() {
   let announcementTimer;
 
   function renderSchedule() {
-    if (!byId("schedule").open) return;
+    if (!schedule.open) return;
 
     const fragment = document.createDocumentFragment();
     for (const row of activeRows) {
       const tr = document.createElement("tr");
+      tr.setAttribute("role", "row");
       const month = document.createElement("th");
       month.scope = "row";
-      month.textContent = row.month;
+      month.setAttribute("role", "rowheader");
       tr.append(month);
 
-      for (const value of [row.payment, row.principal, row.interest, row.balance]) {
-        tr.insertCell().textContent = money(value);
-      }
+      const values = [row.month, money(row.payment), money(row.principal), money(row.interest), money(row.balance)];
+      values.forEach((value, index) => {
+        const cell = index === 0 ? month : tr.insertCell();
+        if (index > 0) cell.setAttribute("role", "cell");
+
+        const label = document.createElement("span");
+        label.className = "cell-label";
+        label.setAttribute("aria-hidden", "true");
+        label.textContent = columnLabels[index];
+        cell.append(label, String(value));
+      });
       fragment.append(tr);
     }
-    byId("schedule-body").replaceChildren(fragment);
+    scheduleBody.replaceChildren(fragment);
   }
 
   function render() {
@@ -82,19 +94,19 @@ function mountCalculator() {
     const method = form.elements.method.value;
     const isVariable = method === "variable";
     setText("method-help", isVariable
-      ? "Abonas el mismo capital cada mes. La cuota baja a medida que pagas el crédito."
-      : "Pagas la misma cuota cada mes. El interés se calcula sobre el saldo pendiente.");
+      ? "Abonas el mismo capital cada mes. La cuota baja con el saldo."
+      : "Pagas la misma cuota cada mes. El interés depende del saldo.");
 
     byId("result-content").hidden = hasErrors;
     byId("result-empty").hidden = !hasErrors;
-    byId("schedule").hidden = hasErrors;
+    schedule.hidden = hasErrors;
     const lastPayment = byId("last-payment");
     lastPayment.hidden = !isVariable;
     clearTimeout(announcementTimer);
 
     if (hasErrors) {
       activeRows = [];
-      byId("schedule-body").replaceChildren();
+      scheduleBody.replaceChildren();
       setText("announcement", "Corrige los datos marcados para calcular la cuota.");
       return;
     }
@@ -124,7 +136,7 @@ function mountCalculator() {
 
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
-  byId("schedule").addEventListener("toggle", renderSchedule);
+  schedule.addEventListener("toggle", renderSchedule);
   render();
 }
 
